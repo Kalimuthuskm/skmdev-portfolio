@@ -22,18 +22,19 @@ export function Focus() {
     <section id="focus" className="section">
       <div className="wrap">
         <div className="section-head">
-          <h2>
-            What I'm learning deeper <span className="accent">_</span>
-          </h2>
-          <p>
-            My learning is driven by real engineering problems and the questions
-            underneath them.
+          <div>
+            <p className="eyebrow">Learning</p>
+            <h2 className="h2">What I'm learning deeper</h2>
+          </div>
+          <p className="section-sub">
+            Driven by real engineering problems and the questions underneath
+            them.
           </p>
         </div>
 
-        <div className="card-grid focus-grid">
+        <div className="two-up">
           {FOCUS_ITEMS.map((item) => (
-            <article key={item.title} className="card">
+            <article key={item.title} className="soft-card">
               <h3>{item.title}</h3>
               <p>{item.desc}</p>
             </article>

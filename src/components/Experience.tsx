@@ -1,17 +1,20 @@
 const EXPERIENCES = [
   {
+    year: "Now",
     title: "Java Backend Developer · Zha Technologies",
-    meta: "Current · Java / Spring Boot / PostgreSQL / Redis / RabbitMQ / jOOQ / Flyway / Docker",
+    meta: "Java / Spring Boot / PostgreSQL / Redis / RabbitMQ / jOOQ / Flyway / Docker",
     desc: "Working on backend development and deepening practical experience in REST APIs, data access, authentication, caching, messaging and production-oriented system design.",
   },
   {
+    year: "2024",
     title: "Java Internship · Gradwin",
-    meta: "2024 · Early software development experience",
+    meta: "Early software development experience",
     desc: "Started building hands-on Java development experience and moved toward a focused backend engineering path.",
   },
   {
+    year: "2024",
     title: "B.Sc. Computer Science",
-    meta: "2024 · CMS College of Science and Commerce · Bharathiar University",
+    meta: "CMS College of Science and Commerce · Bharathiar University",
     desc: "Built the academic foundation that led into software development and increasingly practical self-directed learning.",
   },
 ] as const;
@@ -21,21 +24,24 @@ export function Experience() {
     <section id="experience" className="section">
       <div className="wrap">
         <div className="section-head">
-          <h2>
-            A career still being written <span className="accent">_</span>
-          </h2>
-          <p>
-            The timeline is intentionally simple: what I am doing now and the
-            foundations that led here.
+          <div>
+            <p className="eyebrow">Career</p>
+            <h2 className="h2">A career still being written</h2>
+          </div>
+          <p className="section-sub">
+            What I am doing now, and the foundations that led here.
           </p>
         </div>
 
-        <div className="timeline">
+        <div className="rows">
           {EXPERIENCES.map((exp) => (
-            <article key={exp.title} className="timeline-item">
-              <h3>{exp.title}</h3>
-              <p className="timeline-meta">{exp.meta}</p>
-              <p>{exp.desc}</p>
+            <article key={exp.title} className="exp-row">
+              <p className="exp-year">{exp.year}</p>
+              <div>
+                <h3>{exp.title}</h3>
+                <p className="exp-meta">{exp.meta}</p>
+                <p>{exp.desc}</p>
+              </div>
             </article>
           ))}
         </div>

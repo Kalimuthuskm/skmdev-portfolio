@@ -1,34 +1,13 @@
-const HERO_CODE = `@Service
-public class Developer {
+import { ArrowUpRight, Mail } from "lucide-react";
 
-  private final Backend backend;
-
-  public Developer(Backend backend) {
-    this.backend = backend;
-  }
-
-  public String whoAmI() {
-    return "Java · Spring Boot · PostgreSQL";
-  }
-
-  public String mindset() {
-    return "trust the process";
-  }
-}`;
-
-const HERO_STATS = [
-  { strong: "2024", label: "B.Sc. completed" },
-  { strong: "Java", label: "primary language" },
-  { strong: "Backend", label: "main focus" },
-  { strong: "∞", label: "keep learning" },
+const HERO_META = [
+  "Java 21 · Spring Boot",
+  "PostgreSQL · jOOQ",
+  "RabbitMQ · Redis",
+  "Docker · Linux",
 ] as const;
 
-const HERO_SOCIALS = [
-  { label: "linkedin", href: "https://www.linkedin.com/in/kalimuthus/" },
-  { label: "github", href: "https://github.com/Kalimuthuskm" },
-  { label: "email", href: "mailto:skm@skmdev.in" },
-  { label: "reddit", href: "https://www.reddit.com/user/Kalimuthu_S" },
-] as const;
+const HERO_SERVICES = ["postgres", "redis", "rabbitmq"] as const;
 
 export function Hero() {
   return (
@@ -36,73 +15,90 @@ export function Hero() {
       <div className="wrap">
         <div className="hero-grid">
           <div>
-            <p className="hero-prompt">$ whoami</p>
+            <p className="eyebrow">Hi, I'm Kalimuthu (skmdev)</p>
 
             <h1>
-              Kalimuthu <span className="accent">S.</span>
+              I'm a Java
+              <br />
+              Backend <span className="accent">Developer.</span>
             </h1>
 
-            <p className="hero-role">
-              Java Backend Developer <span className="text-muted">·</span> Zha
-              Technologies
-            </p>
-
-            <p className="hero-desc">
-              I build backend systems with Java and Spring Boot, and I care
-              about what happens behind the API — databases, security, queues,
-              transactions and distributed workflows.
+            <p className="hero-sub">
+              One developer. From data model to production — I build backend
+              systems with Java and Spring Boot, and I care about what happens
+              behind the API.
             </p>
 
             <div className="hero-actions">
-              <a href="#projects" className="btn primary">
-                view projects
+              <a className="pill" href="mailto:skm@skmdev.in">
+                <span className="icon">
+                  <Mail size={12} />
+                </span>
+                skm@skmdev.in
               </a>
               <a
+                className="pill pill-ghost"
+                href="https://www.linkedin.com/in/kalimuthus/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                LinkedIn
+                <ArrowUpRight size={12} />
+              </a>
+              <a
+                className="pill pill-ghost"
                 href="https://github.com/Kalimuthuskm"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn outline"
               >
-                github ↗
+                GitHub
+                <ArrowUpRight size={12} />
               </a>
             </div>
 
-            <div className="hero-socials">
-              {HERO_SOCIALS.map((social) => (
-                <a
-                  key={social.label}
-                  href={social.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  {social.label}
-                </a>
+            <div className="hero-meta">
+              {HERO_META.map((item, index) => (
+                <span key={item} className="flex items-center gap-2.5">
+                  {index > 0 ? <span className="dot">·</span> : null}
+                  {item}
+                </span>
               ))}
             </div>
           </div>
 
-          <div className="term">
-            <div className="term-bar">
-              <span className="term-dot" />
-              <span className="term-dot" />
-              <span className="term-dot" />
-              <span className="term-title">Developer.java</span>
+          <div className="soft hero-panel">
+            <div className="panel-head">
+              <span className="panel-dot" />
+              backend.system
+              <span className="panel-status">RUNNING</span>
             </div>
-            <div className="term-body">
-              <pre className="code">
-                <code>{HERO_CODE}</code>
-              </pre>
+
+            <div className="diagram">
+              <div className="diagram-node wide">client</div>
+              <div className="diagram-link" />
+              <div className="diagram-node wide accent">
+                api · Spring Boot
+              </div>
+              <div className="diagram-link" />
+              <div className="diagram-layer">
+                {HERO_SERVICES.map((service) => (
+                  <div key={service} className="diagram-node">
+                    {service}
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="panel-foot">
+              <span>JWT</span>
+              <span>·</span>
+              <span>Flyway</span>
+              <span>·</span>
+              <span>outbox</span>
+              <span>·</span>
+              <span>Docker</span>
             </div>
           </div>
-        </div>
-
-        <div className="stats">
-          {HERO_STATS.map((stat) => (
-            <div key={stat.label} className="stat">
-              <strong>{stat.strong}</strong>
-              <span>{stat.label}</span>
-            </div>
-          ))}
         </div>
       </div>
     </section>

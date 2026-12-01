@@ -19,21 +19,22 @@ const MINDSET_ITEMS = [
 
 export function Mindset() {
   return (
-    <section className="section">
+    <section id="about" className="section">
       <div className="wrap">
         <div className="section-head">
-          <h2>
-            Trust the process <span className="accent">_</span>
-          </h2>
-          <p>
+          <div>
+            <p className="eyebrow">A little about me</p>
+            <h2 className="h2">Trust the process</h2>
+          </div>
+          <p className="section-sub">
             I don't want the site to say I already know everything. I want it to
             show how I learn and keep improving.
           </p>
         </div>
 
-        <div className="mindset-grid">
+        <div className="rows">
           {MINDSET_ITEMS.map((item) => (
-            <div key={item.title} className="mindset-cell">
+            <div className="principle-row" key={item.title}>
               <h3>{item.title}</h3>
               <p>{item.desc}</p>
             </div>
