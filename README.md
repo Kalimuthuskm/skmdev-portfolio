@@ -1,32 +1,33 @@
-# React + TypeScript + Vite
+# skmdev — portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Personal portfolio of Kalimuthu S, Java backend developer.
 
-Currently, two official plugins are available:
+Design directions live on separate branches:
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+| Branch | Direction |
+| --- | --- |
+| `main` | Original editorial layout (baseline) |
+| `feature/uixninja-portfolio-layout` | Editorial layout with uixNinja-style structure |
+| `3d` | Three.js portfolio — 3D workstation hero, floating tech balls, planet contact |
+| `v2_portfolio` | Baseline editorial layout with a floating nav and dark / light themes |
 
-## React Compiler
+## Running
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm install
+npm run dev      # http://127.0.0.1:5173
+npm run build    # type-check + production build
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## Themes
+
+The site ships dark and light themes. Light uses warm paper `#ebe9e1` with
+`#e43d12`, `#d6536d`, `#ffa2b6` and `#efb11d` accents. The choice is stored in
+`localStorage` under `skmdev-theme`; with nothing saved it follows
+`prefers-color-scheme`. The switch morphs between themes — blur + scale
+through the View Transitions API, a blur cross-fade as fallback. Sections and
+cards reveal on scroll (rise + blur clear), with a progress bar at the top.
+
+## Stack
+
+React 19, Vite 8, TypeScript, Tailwind CSS 4, Framer Motion, lucide-react.

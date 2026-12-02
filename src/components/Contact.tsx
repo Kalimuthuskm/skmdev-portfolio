@@ -1,3 +1,5 @@
+import { revealDelay } from "../utils/reveal";
+
 const CONTACT_SOCIALS = [
   { label: "linkedin", value: "in/kalimuthus", href: "https://www.linkedin.com/in/kalimuthus/" },
   { label: "github", value: "Kalimuthuskm", href: "https://github.com/Kalimuthuskm" },
@@ -9,7 +11,7 @@ export function Contact() {
   return (
     <section id="contact" className="section">
       <div className="wrap">
-        <div className="term">
+        <div className="term" data-reveal="scale">
           <div className="term-bar">
             <span className="term-dot" />
             <span className="term-dot" />
@@ -18,7 +20,7 @@ export function Contact() {
           </div>
 
           <div className="contact-panel">
-            <div className="contact-main">
+            <div className="contact-main" data-reveal="up" style={revealDelay(80)}>
               <p className="contact-prompt">$ echo "let's build something"</p>
               <h2>Let's build something meaningful.</h2>
               <p>
@@ -31,7 +33,7 @@ export function Contact() {
               </a>
             </div>
 
-            <div className="contact-side">
+            <div className="contact-side" data-reveal="up" style={revealDelay(180)}>
               {CONTACT_SOCIALS.map((social) => (
                 <a
                   key={social.label}

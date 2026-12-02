@@ -1,3 +1,5 @@
+import { revealDelay } from "../utils/reveal";
+
 const FOCUS_ITEMS = [
   {
     title: "Spring & Java Internals",
@@ -21,7 +23,7 @@ export function Focus() {
   return (
     <section id="focus" className="section">
       <div className="wrap">
-        <div className="section-head">
+        <div className="section-head" data-reveal="up">
           <h2>
             What I'm learning deeper <span className="accent">_</span>
           </h2>
@@ -32,8 +34,13 @@ export function Focus() {
         </div>
 
         <div className="card-grid focus-grid">
-          {FOCUS_ITEMS.map((item) => (
-            <article key={item.title} className="card">
+          {FOCUS_ITEMS.map((item, index) => (
+            <article
+              key={item.title}
+              className="card"
+              data-reveal="up"
+              style={revealDelay(index * 80)}
+            >
               <h3>{item.title}</h3>
               <p>{item.desc}</p>
             </article>

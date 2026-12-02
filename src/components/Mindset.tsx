@@ -1,3 +1,5 @@
+import { revealDelay } from "../utils/reveal";
+
 const MINDSET_ITEMS = [
   {
     title: "Trust my process",
@@ -21,7 +23,7 @@ export function Mindset() {
   return (
     <section className="section">
       <div className="wrap">
-        <div className="section-head">
+        <div className="section-head" data-reveal="up">
           <h2>
             Trust the process <span className="accent">_</span>
           </h2>
@@ -32,8 +34,13 @@ export function Mindset() {
         </div>
 
         <div className="mindset-grid">
-          {MINDSET_ITEMS.map((item) => (
-            <div key={item.title} className="mindset-cell">
+          {MINDSET_ITEMS.map((item, index) => (
+            <div
+              key={item.title}
+              className="mindset-cell"
+              data-reveal="up"
+              style={revealDelay(index * 70)}
+            >
               <h3>{item.title}</h3>
               <p>{item.desc}</p>
             </div>

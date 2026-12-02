@@ -1,4 +1,5 @@
 import { Chip } from "./Chip";
+import { revealDelay } from "../utils/reveal";
 
 type Variant = "blue" | "green" | "violet";
 
@@ -55,7 +56,7 @@ export function Stack() {
   return (
     <section id="stack" className="section">
       <div className="wrap">
-        <div className="section-head">
+        <div className="section-head" data-reveal="up">
           <h2>
             Tools I use to build systems <span className="accent">_</span>
           </h2>
@@ -66,8 +67,13 @@ export function Stack() {
         </div>
 
         <div className="hairline-grid">
-          {STACK_ITEMS.map((item) => (
-            <div key={item.title} className="hairline-cell">
+          {STACK_ITEMS.map((item, index) => (
+            <div
+              key={item.title}
+              className="hairline-cell"
+              data-reveal="up"
+              style={revealDelay(index * 70)}
+            >
               <h3 className="cell-title">{item.title}</h3>
               <div className="chips">
                 {item.chips.map((chip) => (

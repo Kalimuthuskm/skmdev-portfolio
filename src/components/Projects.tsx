@@ -1,4 +1,5 @@
 import { Chip } from "./Chip";
+import { revealDelay } from "../utils/reveal";
 
 type Variant = "blue" | "green" | "violet";
 
@@ -75,7 +76,7 @@ export function Projects() {
   return (
     <section id="projects" className="section">
       <div className="wrap">
-        <div className="section-head">
+        <div className="section-head" data-reveal="up">
           <h2>
             Projects that taught me something <span className="accent">_</span>
           </h2>
@@ -86,8 +87,13 @@ export function Projects() {
         </div>
 
         <div className="card-grid projects-grid">
-          {PROJECTS.map((project) => (
-            <article key={project.title} className="card">
+          {PROJECTS.map((project, index) => (
+            <article
+              key={project.title}
+              className="card"
+              data-reveal="up"
+              style={revealDelay(index * 60)}
+            >
               <p className="card-kicker">{project.category}</p>
               <h3>{project.title}</h3>
               <p>{project.desc}</p>

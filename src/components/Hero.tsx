@@ -1,3 +1,5 @@
+import { revealDelay } from "../utils/reveal";
+
 const HERO_CODE = `@Service
 public class Developer {
 
@@ -36,24 +38,30 @@ export function Hero() {
       <div className="wrap">
         <div className="hero-grid">
           <div>
-            <p className="hero-prompt">$ whoami</p>
+            <p
+              className="hero-prompt"
+              data-reveal="fade"
+              style={revealDelay(60)}
+            >
+              $ whoami
+            </p>
 
-            <h1>
+            <h1 data-reveal="up" style={revealDelay(140)}>
               Kalimuthu <span className="accent">S.</span>
             </h1>
 
-            <p className="hero-role">
+            <p className="hero-role" data-reveal="up" style={revealDelay(220)}>
               Java Backend Developer <span className="text-muted">·</span> Zha
               Technologies
             </p>
 
-            <p className="hero-desc">
+            <p className="hero-desc" data-reveal="up" style={revealDelay(300)}>
               I build backend systems with Java and Spring Boot, and I care
               about what happens behind the API — databases, security, queues,
               transactions and distributed workflows.
             </p>
 
-            <div className="hero-actions">
+            <div className="hero-actions" data-reveal="up" style={revealDelay(380)}>
               <a href="#projects" className="btn primary">
                 view projects
               </a>
@@ -67,7 +75,11 @@ export function Hero() {
               </a>
             </div>
 
-            <div className="hero-socials">
+            <div
+              className="hero-socials"
+              data-reveal="up"
+              style={revealDelay(450)}
+            >
               {HERO_SOCIALS.map((social) => (
                 <a
                   key={social.label}
@@ -81,7 +93,7 @@ export function Hero() {
             </div>
           </div>
 
-          <div className="term">
+          <div className="term" data-reveal="scale" style={revealDelay(300)}>
             <div className="term-bar">
               <span className="term-dot" />
               <span className="term-dot" />
@@ -96,7 +108,7 @@ export function Hero() {
           </div>
         </div>
 
-        <div className="stats">
+        <div className="stats" data-reveal="fade" style={revealDelay(520)}>
           {HERO_STATS.map((stat) => (
             <div key={stat.label} className="stat">
               <strong>{stat.strong}</strong>
