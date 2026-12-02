@@ -8,6 +8,13 @@ Dark terminal workspace. Near-black ground, hairline borders, mono labels, one
 blue signal colour per surface. The interface behaves like a well-kept code
 editor: dense, quiet, no decoration that does not carry information.
 
+A light theme keeps the same structure but swaps the mood: warm off-white paper,
+ink text and a red-orange / raspberry / yellow accent set. The two themes share
+every layout and component; only the token values move.
+
+The navbar is a floating pill: logo left, plain-text links centred, `let's
+talk` + theme switch right, collapsing to a menu card below 768px.
+
 ## Tokens
 
 | Token | Value | Role |
@@ -24,6 +31,29 @@ editor: dense, quiet, no decoration that does not carry information.
 | `--color-green` | `#55d49a` | prompt / infra chips |
 
 Type: Space Grotesk (display), Inter (body), DM Mono (code, labels, metadata).
+
+### Light theme
+
+`<html data-theme="light">` remaps the same tokens:
+
+| Token | Value | Role |
+|---|---|---|
+| `--color-bg` | `#ebe9e1` | warm paper ground |
+| `--color-panel` | `#f6f4ee` | cards, terminals |
+| `--color-text` | `#1d1a15` | warm ink |
+| `--color-line` | `#d8d3c5` | hairlines |
+| `--color-blue` | `#e43d12` | red-orange primary action / link |
+| `--color-violet` | `#d6536d` | raspberry chips / accents |
+| `--color-green` | `#a85b00` | burnt amber prompt / success |
+| `--color-amber` | `#efb11d` | yellow highlight, sun icon |
+| pink tint | `#ffa2b6` | soft raspberry chip ground |
+
+The theme is set before first paint by a small inline script in `index.html`
+(saved value, else `prefers-color-scheme`), and toggled by `ThemeToggle`,
+which persists the choice under `skmdev-theme`. While the theme flips, the
+`theme-transition` class on `<html>` cross-fades every surface (520ms) and is
+removed again, so normal hover transitions stay fast. The switch knob slides
+over 500ms.
 
 ## Layout
 
@@ -46,11 +76,12 @@ Type: Space Grotesk (display), Inter (body), DM Mono (code, labels, metadata).
 
 - Tracking floor `-0.04em`; display sizes capped at 5rem.
 - No kickers above headings, no section numbers, no gradient text, no glass
-  decoration. The sticky navbar is the only translucent surface.
+  decoration. The fixed navbar is the only translucent surface.
 - Body copy 46–74ch measure; secondary text ≥4.5:1 contrast.
 - Motion: single short reveal/transition vocabulary (0.18s state changes),
   disabled under `prefers-reduced-motion`.
-- Browser surfaces themed: selection, scrollbar, focus ring.
+- Browser surfaces themed: selection, scrollbar, focus ring; both colour
+  schemes transition together (0.25s body background/colour).
 - No `content-visibility` on cards (it rendered blank cards off-screen).
 
 ## Responsive
