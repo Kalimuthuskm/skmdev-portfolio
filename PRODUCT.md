@@ -8,7 +8,7 @@ web
 
 ## Stack
 
-React 19 + Vite + Tailwind CSS v4, TypeScript, framer-motion, lucide-react
+React 18 + Vite 5 + Tailwind CSS 3, TypeScript, framer-motion, three.js (@react-three/fiber, @react-three/drei)
 
 ## Users
 
@@ -16,7 +16,7 @@ Recruiters hiring a backend developer — visiting to evaluate Kalimuthu S for a
 
 ## Product Purpose
 
-A personal portfolio for Kalimuthu S, Java Backend Developer at Zha Technologies. It showcases backend engineering work (Java, Spring Boot, PostgreSQL, jOOQ, Redis, RabbitMQ, Docker), featured projects, experience timeline, current focus areas, and personal mindset — and makes it easy for recruiters to connect on LinkedIn/GitHub or email.
+A personal portfolio for Kalimuthu S, Java Backend Developer at Zha Technologies. It showcases backend engineering work (Java, Spring Boot, PostgreSQL, jOOQ, Redis, RabbitMQ, Docker), featured projects, experience timeline, current focus areas, and personal mindset — and makes it easy for recruiters to connect on LinkedIn/GitHub or email. The current branch renders this as a 3D scene: a workstation hero, floating technology balls and a planet contact section.
 
 ## Positioning
 
@@ -24,11 +24,11 @@ A Java backend developer who enjoys understanding what happens behind the API �
 
 ## Operating Context
 
-Web portfolio accessed on desktop and mobile browsers. Sections: hero, tech stack, projects, experience, focus, mindset, contact. Sticky navigation with anchor links.
+Web portfolio accessed on desktop and mobile browsers. Sections: hero, about, experience, tech stack, projects, focus & mindset, contact. Fixed navigation with anchor links; the 3D hero is desktop-only and is replaced by a terminal card on smaller screens.
 
 ## Capabilities and Constraints
 
-React 19 + Vite build, Tailwind CSS v4 for styling, framer-motion for reveal animations, lucide-react icons. Responsive breakpoints at 820px and 560px. Content migrated from existing skmdev.in HTML/CSS site. No binding brand constraints beyond the existing name, role, and content.
+React 18 + Vite build, Tailwind CSS 3 for styling, framer-motion for reveal animations, three.js for the 3D scenes. Responsive breakpoints at 1024px and 640px. Content migrated from existing skmdev.in HTML/CSS site. 3D scenes adapted from the MIT-licensed ladunjexa reactjs18-3d-portfolio template. No binding brand constraints beyond the existing name, role, and content.
 
 ## Brand Commitments
 

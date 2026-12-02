@@ -4,71 +4,78 @@
 
 ## Visual World
 
-Dark editorial portfolio with a terminal accent. The layout language is adapted
-from the uixNinja product-design-engineer portfolio pattern (floating pill nav,
-eyebrow labels, oversized left-aligned display type, soft lifted cards,
-alternating case-study rows, label/value rows, centered closing CTA), rebuilt
-around Kalimuthu's backend-engineering content and the existing terminal palette.
+A dark, space-flavoured 3D portfolio. The hero is a lit workstation floating
+over a wireframe planet field; the tech stack orbits as faceted 3D balls; the
+contact section ends on the same planet from a distance, wrapped in stars.
+Structure and 3D scenes are adapted from the ladunjexa reactjs18-3d-portfolio
+template; the palette, type and all copy are Kalimuthu's.
+
+The page reads as one continuous scene: every section sits on the same near-black
+ground and the canvases bleed into it, so there are no hard section boundaries.
 
 ## Tokens
 
 | Token | Value | Role |
 |---|---|---|
-| `--color-bg` | `#07090d` | page ground |
-| `--color-panel` | `#0b0e14` | cards |
-| `--color-panel2` | `#0f131b` | raised surface |
-| `--color-text` | `#e9edf7` | primary text |
-| `--color-muted` | `#8b93a7` | secondary text |
-| `--color-line` | `#1d2330` | hairlines |
-| `--color-blue` | `#4d7cff` | primary action / accent |
-| `--color-violet` | `#8a5cf6` | frontend / AI chips |
-| `--color-green` | `#55d49a` | status / infra chips |
+| `primary` | `#07090d` | page ground |
+| `black-100` | `#0b0e14` | cards, nav menu |
+| `black-200` | `#07090d` | deeper ground |
+| `tertiary` | `#10141f` | raised panels, inputs |
+| `secondary` | `#8b93a7` | secondary text |
+| `white-100` | `#f3f3f3` | body text |
+| accent violet | `#8a5cf6` | hero name, dot/line, active states |
+| accent green | `#55d49a` | status, running-state terminal text |
+| accent blue | `#69a7ff` | data / port references |
 
-Type: Space Grotesk (display), Inter (body), DM Mono (labels, meta, code).
+Gradients used only as 1px card borders (`green-pink-gradient`) and the hero's
+violet line. No gradient text.
+
+Type: Space Grotesk (headings), Inter (body), DM Mono (terminal + mono meta).
+Loaded from Google Fonts in `src/globals.css`.
 
 ## Layout
 
-- Container: `min(1200px, 100% - 56px)`; 32px gutters below 760px.
-- Sections: `padding-block: clamp(56px, 6.5vw, 92px)`; no rules between
-  sections — rhythm comes from spacing and eyebrow labels.
-- Section header: flex row, eyebrow + display heading on the left, a 40ch
-  supporting line bottom-aligned right; stacks at 760px.
-- Work: 6 alternating two-column rows (visual 52% / copy 48%), flipping sides
-  with `.work-row.flip`; collapses to visual-then-copy at 900px.
-- Stack / about: 190–240px label column + flexible value column on hairlines.
-- Experience: fixed 110px year column + flexible entry.
-- Focus: 2×2 soft cards; contact: centered CTA.
+- Content column: `max-w-7xl` with `px-6 / sm:px-16`.
+- Section rhythm: `py-10 / sm:py-16` inside a `motion.section`, revealed as a
+  group once 10% is in view.
+- Every section carries `scroll-mt-24` so anchor jumps clear the fixed nav.
+- Hero: `h-screen`, text pinned at `top-[120px]`, 3D workstation below; the
+  scroll pill sits at the bottom edge.
+- About: intro paragraph + four tilt cards in a wrap row.
+- Experience: vertical timeline, alternating card sides on desktop, single
+  column on mobile.
+- Tech: section header, supporting line, then a wrap row of 96–112px 3D balls.
+- Works (Projects): three-column card grid on desktop, one column on mobile,
+  each card a coded mock image with tags and a GitHub source button.
+- Contact: card + planet canvas, side by side on desktop, canvas-first on
+  mobile.
+- Footer: name/role left, copyright right.
 
 ## Components
 
-- `.nav-shell` sticky with a `fit-content` pill nav, blur only on the nav.
-- `.eyebrow`: mono uppercase 0.63rem, 0.14em tracking, 16px rule before text.
-- `.pill`: 999px radius, 24px circular icon well; primary is flat blue.
-- `.soft` / `.soft-card`: 18–22px radius, 1px white 6% border, faint top
-  radial highlight, offset blur shadow.
-- `.work-visual` + `.mock`: a small coded UI mock per project (no raster
-  assets), marked `aria-hidden` as illustration.
-- `.chip`: 999px radius, mono 0.62rem, hue-tinted by area.
+- `SectionWrapper` HOC: in-view reveal, section id, scroll offset.
+- `Header`: eyebrow + display heading + optional supporting copy.
+- `Navbar`: fixed, transparent over the hero, solid after 100px; 5 anchors
+  (About, Tech, Experience, Work, Contact) with scroll-position highlighting;
+  icon-toggled dropdown under `sm`.
+- `BallCanvas`: one canvas per technology, icon texture on a faceted sphere.
+- `ComputersCanvas`: the workstation scene. Desktop only; below 640px it is
+  replaced by a static terminal card in the hero so phones still get a visual
+  and don't download the 14 MB model.
+- `EarthCanvas`: striped planet for contact.
+- `StarsCanvas`: fixed star field behind contact/footer.
+- Project mocks: hand-written SVG illustrations in `src/assets/projects`
+  (window chrome, rows/columns/flow diagrams) — no stock screenshots.
+- Tech + company marks: small SVGs rendered to PNG for the 3D ball icons.
 
 ## Craft Rules
 
-- Tracking floor `-0.04em` on display text; eyebrow labels use positive
-  tracking because they are uppercase micro-type.
-- No gradient text, no section numbers, no glass decoration beyond the nav.
-- Body copy 40–72ch measure; secondary text ≥4.5:1 contrast.
-- Motion: 0.16–0.18s state transitions and a 2px card lift only; disabled under
-  `prefers-reduced-motion`.
-- Browser surfaces themed: selection, scrollbar, focus ring.
-
-## Responsive
-
-- ≤1024px: nav links tighten.
-- ≤900px: hero and work rows stack; section sub-lines left-align.
-- ≤760px: pill nav collapses to brand + toggle sheet; label/value rows stack.
-- 390px: no horizontal overflow; display type floors at 2.35rem.
-
-## Reference
-
-Dribbble shot 27861007 (`uixNinja — Product Design Engineer Portfolio`) is
-WAF-blocked to automated fetch; the pattern was derived from the live site it
-showcases (`uixninja.com`). No assets were copied.
+- The 3D scenes are the loud element; everything else stays quiet (flat cards,
+  1px borders, no glows beyond the template's existing shadows).
+- Headings use tight tracking; body copy keeps a 65ch measure.
+- Motion: framer-motion slide/fade per section, 0.2s delay, 1s tween. The
+  terminal card and scroll pill animate subtly; nothing loops in the background
+  except the star field.
+- Canvas scenes are `aria-hidden` decoration; all information exists in text.
+- Reduced-motion: entrance animations still respect framer-motion's defaults;
+  the 3D canvases render static frames (`frameloop="demand"` where possible).
