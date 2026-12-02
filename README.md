@@ -24,8 +24,9 @@ npm run build    # type-check + production build
 The site ships dark and light themes. Light uses warm paper `#ebe9e1` with
 `#e43d12`, `#d6536d`, `#ffa2b6` and `#efb11d` accents. The choice is stored in
 `localStorage` under `skmdev-theme`; with nothing saved it follows
-`prefers-color-scheme`. The switch reveals the new theme with a circular wipe
-from the button (View Transitions API) and cross-fades as a fallback.
+`prefers-color-scheme`. The switch morphs between themes — blur + scale
+through the View Transitions API, a blur cross-fade as fallback. Sections and
+cards reveal on scroll (rise + blur clear), with a progress bar at the top.
 
 ## Stack
 

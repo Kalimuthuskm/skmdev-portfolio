@@ -56,7 +56,7 @@ export const Navbar = React.memo(function Navbar() {
     <header className="fixed inset-x-0 top-0 z-50">
       <div className="wrap">
         <div
-          className={`mt-4 flex h-14 items-center justify-between gap-3 rounded-full border px-3 pl-5 backdrop-blur-xl transition-colors duration-300 sm:gap-5 ${
+          className={`nav-enter mt-4 flex h-14 items-center justify-between gap-3 rounded-full border px-3 pl-5 backdrop-blur-xl transition-colors duration-300 sm:gap-5 ${
             scrolled
               ? "border-line bg-[var(--color-nav-bg)] shadow-[var(--shadow-nav)]"
               : "border-line/60 bg-[var(--color-nav-bg)]"

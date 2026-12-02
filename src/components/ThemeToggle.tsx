@@ -12,7 +12,7 @@ type ViewTransitionDocument = Document & {
 };
 
 const STORAGE_KEY = "skmdev-theme";
-const FADE_MS = 620;
+const FADE_MS = 1450;
 
 function currentTheme(): Theme {
   if (typeof document === "undefined") return "dark";
@@ -40,7 +40,7 @@ export function ThemeToggle() {
 
   useEffect(() => () => window.clearTimeout(timer.current), []);
 
-  const toggle = (event: React.MouseEvent<HTMLButtonElement>) => {
+  const toggle = () => {
     const root = document.documentElement;
     const next: Theme = isLight ? "dark" : "light";
 
@@ -56,20 +56,9 @@ export function ThemeToggle() {
 
     const doc = document as ViewTransitionDocument;
 
-    // A circular reveal from the switch reads smoother than a page-wide fade.
+    // Morph: the old page blurs and scales away while the new one settles in.
     if (doc.startViewTransition && !prefersReducedMotion()) {
-      const rect = event.currentTarget.getBoundingClientRect();
-      const x = rect.left + rect.width / 2;
-      const y = rect.top + rect.height / 2;
-      const radius = Math.hypot(
-        Math.max(x, window.innerWidth - x),
-        Math.max(y, window.innerHeight - y),
-      );
-
-      root.style.setProperty("--theme-x", `${Math.round(x)}px`);
-      root.style.setProperty("--theme-y", `${Math.round(y)}px`);
-      root.style.setProperty("--theme-r", `${Math.round(radius)}px`);
-      root.dataset.themeAnimation = "circle";
+      root.dataset.themeAnimation = "morph";
 
       const transition = doc.startViewTransition(commit);
       transition.finished.finally(() => {
@@ -99,12 +88,12 @@ export function ThemeToggle() {
       className="relative inline-flex h-9 w-16 shrink-0 items-center rounded-full border border-line bg-panel2 p-1 text-muted transition-colors duration-500 hover:border-blue disabled:cursor-default"
     >
       <span
-        className={`absolute inset-y-1 left-1 flex h-7 w-7 items-center justify-center rounded-full bg-bg shadow-sm transition-transform duration-[600ms] ease-[cubic-bezier(0.34,1.56,0.64,1)] ${
+        className={`absolute inset-y-1 left-1 flex h-7 w-7 items-center justify-center rounded-full bg-bg shadow-sm transition-transform duration-[800ms] ease-[cubic-bezier(0.34,1.56,0.64,1)] ${
           isLight ? "translate-x-7" : "translate-x-0"
         }`}
       >
         <span
-          className={`flex transition-transform duration-[600ms] ease-[cubic-bezier(0.34,1.2,0.64,1)] ${
+          className={`flex transition-transform duration-[800ms] ease-[cubic-bezier(0.34,1.2,0.64,1)] ${
             isLight ? "rotate-0" : "-rotate-180"
           }`}
         >

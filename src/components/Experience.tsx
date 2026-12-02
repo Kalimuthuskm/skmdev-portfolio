@@ -1,3 +1,5 @@
+import { revealDelay } from "../utils/reveal";
+
 const EXPERIENCES = [
   {
     title: "Java Backend Developer · Zha Technologies",
@@ -20,7 +22,7 @@ export function Experience() {
   return (
     <section id="experience" className="section">
       <div className="wrap">
-        <div className="section-head">
+        <div className="section-head" data-reveal="up">
           <h2>
             A career still being written <span className="accent">_</span>
           </h2>
@@ -31,8 +33,13 @@ export function Experience() {
         </div>
 
         <div className="timeline">
-          {EXPERIENCES.map((exp) => (
-            <article key={exp.title} className="timeline-item">
+          {EXPERIENCES.map((exp, index) => (
+            <article
+              key={exp.title}
+              className="timeline-item"
+              data-reveal="up"
+              style={revealDelay(index * 90)}
+            >
               <h3>{exp.title}</h3>
               <p className="timeline-meta">{exp.meta}</p>
               <p>{exp.desc}</p>

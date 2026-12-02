@@ -52,17 +52,17 @@ The theme is set before first paint by a small inline script in `index.html`
 (saved value, else `prefers-color-scheme`), and toggled by `ThemeToggle`,
 which persists the choice under `skmdev-theme`.
 
-The switch animates the change:
+The switch animates the change as a morph:
 
-- Where the View Transitions API exists, the new theme wipes in as a circle
-  from the switch centre (720ms, `cubic-bezier(0.65, 0, 0.35, 1)`), using
-  `::view-transition-new(root)` and CSS custom properties for the origin and
-  radius.
+- Where the View Transitions API exists, the outgoing page blurs and scales up
+  (800ms) while the incoming page settles from a blurred, slightly smaller
+  frame (1200ms, 120ms delay), on `cubic-bezier(0.4, 0, 0.2, 1)`.
 - Elsewhere, a `theme-transition` class on `<html>` cross-fades every surface
-  (620ms backgrounds/shadows, 420ms text) and is removed again, so normal
-  hover transitions stay fast.
-- The knob slides over 600ms with a soft spring curve and the icon rotates
-  180°; both fall back to an instant switch under `prefers-reduced-motion`.
+  (1100ms backgrounds/shadows, 800ms text) and plays a blur lift on `#root`,
+  then is removed so normal hover transitions stay fast.
+- The knob slides over 800ms with a soft spring curve and the icon rotates
+  180°; all of it falls back to an instant switch under
+  `prefers-reduced-motion`.
 
 ## Layout
 
@@ -87,8 +87,11 @@ The switch animates the change:
 - No kickers above headings, no section numbers, no gradient text, no glass
   decoration. The fixed navbar is the only translucent surface.
 - Body copy 46–74ch measure; secondary text ≥4.5:1 contrast.
-- Motion: single short reveal/transition vocabulary (0.18s state changes),
-  disabled under `prefers-reduced-motion`.
+- Motion: one scroll-reveal vocabulary (`[data-reveal]` — 24px rise, 8px blur
+  clearing, 850ms, staggered with `revealDelay()`), 0.18s hover changes, and
+  the theme morph. All of it disabled under `prefers-reduced-motion`.
+- A 2px scroll-progress bar in the accent gradient runs along the top edge,
+  driven by rAF; the fixed nav drops in once on load.
 - Browser surfaces themed: selection, scrollbar, focus ring; both colour
   schemes transition together (0.25s body background/colour).
 - No `content-visibility` on cards (it rendered blank cards off-screen).
