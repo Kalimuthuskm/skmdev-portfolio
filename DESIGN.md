@@ -50,10 +50,19 @@ Type: Space Grotesk (display), Inter (body), DM Mono (code, labels, metadata).
 
 The theme is set before first paint by a small inline script in `index.html`
 (saved value, else `prefers-color-scheme`), and toggled by `ThemeToggle`,
-which persists the choice under `skmdev-theme`. While the theme flips, the
-`theme-transition` class on `<html>` cross-fades every surface (520ms) and is
-removed again, so normal hover transitions stay fast. The switch knob slides
-over 500ms.
+which persists the choice under `skmdev-theme`.
+
+The switch animates the change:
+
+- Where the View Transitions API exists, the new theme wipes in as a circle
+  from the switch centre (720ms, `cubic-bezier(0.65, 0, 0.35, 1)`), using
+  `::view-transition-new(root)` and CSS custom properties for the origin and
+  radius.
+- Elsewhere, a `theme-transition` class on `<html>` cross-fades every surface
+  (620ms backgrounds/shadows, 420ms text) and is removed again, so normal
+  hover transitions stay fast.
+- The knob slides over 600ms with a soft spring curve and the icon rotates
+  180°; both fall back to an instant switch under `prefers-reduced-motion`.
 
 ## Layout
 
