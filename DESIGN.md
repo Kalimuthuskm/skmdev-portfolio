@@ -44,7 +44,11 @@ Loaded from Google Fonts in `src/globals.css`.
 - About: intro paragraph + four tilt cards in a wrap row.
 - Experience: vertical timeline, alternating card sides on desktop, single
   column on mobile.
-- Tech: section header, supporting line, then a wrap row of 96–112px 3D balls.
+- Tech: section header, supporting line, then the stack. Default is "lanes" —
+  four labelled rows (Backend, Data & cache, Messaging & infra, Frontend &
+  tooling) with logo chips; "tiles" is a card grid and "marquee" two
+  counter-scrolling chip rows. Switch with `?tech=tiles|marquee|lanes` or by
+  changing `DEFAULT_PATTERN` in `Tech.tsx`.
 - Works (Projects): three-column card grid on desktop, one column on mobile,
   each card a coded mock image with tags and a GitHub source button.
 - Contact: card + planet canvas, side by side on desktop, canvas-first on
@@ -58,7 +62,8 @@ Loaded from Google Fonts in `src/globals.css`.
 - `Navbar`: fixed, transparent over the hero, solid after 100px; 5 anchors
   (About, Tech, Experience, Work, Contact) with scroll-position highlighting;
   icon-toggled dropdown under `sm`.
-- `BallCanvas`: one canvas per technology, icon texture on a faceted sphere.
+- Tech marks: brand-coloured SVGs for Java, Spring, PostgreSQL, jOOQ, Redis
+  and RabbitMQ; template PNGs for React, JS, Tailwind, Docker and git.
 - `ComputersCanvas`: the workstation scene. Desktop only; below 640px it is
   replaced by a static terminal card in the hero so phones still get a visual
   and don't download the 14 MB model.

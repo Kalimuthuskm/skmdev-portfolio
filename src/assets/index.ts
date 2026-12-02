@@ -12,12 +12,12 @@ import docker from "./tech/docker.png";
 import git from "./tech/git.png";
 import reactjs from "./tech/reactjs.png";
 import tailwind from "./tech/tailwind.png";
-import java from "./tech/java.png";
-import spring from "./tech/spring.png";
-import postgresql from "./tech/postgresql.png";
-import redis from "./tech/redis.png";
-import rabbitmq from "./tech/rabbitmq.png";
-import jooq from "./tech/jooq.png";
+import java from "./tech/java.svg";
+import spring from "./tech/spring.svg";
+import postgresql from "./tech/postgresql.svg";
+import redis from "./tech/redis.svg";
+import rabbitmq from "./tech/rabbitmq.svg";
+import jooq from "./tech/jooq.svg";
 
 import zha from "./company/zha.svg";
 import gradwin from "./company/gradwin.svg";

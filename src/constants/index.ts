@@ -78,46 +78,57 @@ const services: TService[] = [
 const technologies: TTechnology[] = [
   {
     name: "Java",
+    category: "Backend",
     icon: java,
   },
   {
     name: "Spring Boot",
+    category: "Backend",
     icon: spring,
   },
   {
     name: "PostgreSQL",
+    category: "Data",
     icon: postgresql,
   },
   {
     name: "jOOQ",
+    category: "Data",
     icon: jooq,
   },
   {
     name: "Redis",
+    category: "Data",
     icon: redis,
   },
   {
     name: "RabbitMQ",
+    category: "Messaging",
     icon: rabbitmq,
   },
   {
     name: "Docker",
+    category: "Infrastructure",
     icon: docker,
   },
   {
     name: "React JS",
+    category: "Frontend",
     icon: reactjs,
   },
   {
     name: "JavaScript",
+    category: "Frontend",
     icon: javascript,
   },
   {
     name: "Tailwind CSS",
+    category: "Frontend",
     icon: tailwind,
   },
   {
     name: "git",
+    category: "Tooling",
     icon: git,
   },
 ];
